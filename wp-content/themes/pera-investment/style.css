@@ -43,10 +43,9 @@ body { margin: 0; color: var(--text); background: var(--bg-soft); font: 1rem/1.6
 a { color: var(--brand); }
 a:focus-visible { outline: 3px solid #0056b3; outline-offset: 4px; }
 .pi-wrap { width: min(var(--container), calc(100% - 2.5rem)); margin-inline: auto; }
-.pi-header, .pi-footer { background: white; padding-block: 1.15rem; }
-.pi-header-inner, .pi-header nav, .pi-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
-.pi-header-inner { justify-content: space-between; }
-.pi-brand, .pi-header nav a { text-decoration: none; font-weight: 700; }
+.pi-header { background: white; padding-block: 1.15rem; }
+.pi-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+.pi-brand { text-decoration: none; font-weight: 700; }
 .pi-hero { position: relative; isolation: isolate; overflow: hidden; background: var(--brand-blue); color: white; }
 .pi-hero-image, .pi-hero::after { position: absolute; inset: 0; width: 100%; height: 100%; }
 .pi-hero-image { object-fit: cover; z-index: -2; }

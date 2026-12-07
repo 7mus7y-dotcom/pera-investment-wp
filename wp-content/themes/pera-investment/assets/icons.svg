@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-bars" viewBox="0 0 24 24">
+        <path d="M5 7h14M5 12h14M5 17h14"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round" />
+    </symbol>
+    <symbol id="icon-language" viewBox="0 0 24 24">
+      <circle
+        cx="12"
+        cy="12"
+        r="9"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      />
+      <path
+        d="M3 12h18M12 3c2.2 2.45 3.35 5.45 3.35 9S14.2 18.55 12 21M12 3c-2.2 2.45-3.35 5.45-3.35 9S9.8 18.55 12 21"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+      />
+    </symbol>
+</svg>
