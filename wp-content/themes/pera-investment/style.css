@@ -48,3 +48,4 @@ a:focus-visible { outline: 3px solid #0056b3; outline-offset: 4px; }
 .pi-facts:empty { display: none; }
 .pi-fact { display: flex; flex-direction: column-reverse; gap: .25rem; }
 .pi-fact dd { margin: 0; color: var(--brand-blue); font-size: 1.55rem; font-weight: 700; line-height: 1.2; }
+.pi-visa-type { margin: .4rem 0; font-size: clamp(1.15rem, 2.5vw, 1.65rem); font-weight: 700; }

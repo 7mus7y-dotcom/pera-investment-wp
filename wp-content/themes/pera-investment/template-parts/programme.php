@@ -1,0 +1,84 @@
+<?php
+get_header();
+
+while (have_posts()) :
+    the_post();
+    $post_id = get_the_ID();
+    $field = static function ($name) use ($post_id) {
+        return get_post_meta($post_id, $name, true);
+    };
+    $hero_id = (int) $field('hero_image');
+    $is_residency = !empty($args['residency']);
+    $visa_type = $is_residency ? trim((string) $field('visa_type')) : '';
+    $facts = array(
+        $is_residency
+            ? array($field('Section_card_one_text_2'), $field('Section_card_one_text_1'))
+            : array(__('Visa-free countries', 'pera-investment'), $field('visa_free_countries')),
+        array(__('Minimum investment', 'pera-investment'), $field('minimum_requirement')),
+        array(
+            $is_residency ? __('Processing time', 'pera-investment') : __('Time to citizenship', 'pera-investment'),
+            $field('processing_time')
+        ),
+    );
+    $benefits_key = $is_residency ? 'in_brief' : 'In_brief';
+    $eligibility_key = $is_residency ? 'who_can_get_it' : 'Who_can_get_it';
+    $sections = array(
+        array('benefits', $field($benefits_key . '_heading') ?: __('Benefits', 'pera-investment'), '', $field($benefits_key . '_text')),
+        array('eligibility', $field($eligibility_key . '_heading') ?: __('Eligibility', 'pera-investment'), '', $field($eligibility_key . '_text')),
+        array('options', $field('options_heading') ?: __('Investment options', 'pera-investment'), $field('Options_text_summary'), $field('Options_text')),
+        array('process', ($is_residency ? $field('onboarding_heading') : '') ?: __('How to apply', 'pera-investment'), $field('onboarding_text_summary'), $field('onboarding_process')),
+        array('faq', __('Frequently asked questions', 'pera-investment'), $field('faq_text_summary'), $field('faq_text')),
+    );
+    ?>
+    <main>
+        <section class="pi-hero">
+            <?php if ($hero_id) : ?>
+                <?php echo wp_get_attachment_image($hero_id, 'full', false, array('class' => 'pi-hero-image', 'alt' => '', 'loading' => 'eager', 'fetchpriority' => 'high')); ?>
+            <?php endif; ?>
+            <div class="pi-wrap pi-hero-content">
+                <p><?php echo esc_html($is_residency ? __('Residency by investment', 'pera-investment') : __('Citizenship by investment', 'pera-investment')); ?></p>
+                <h1><?php the_title(); ?></h1>
+                <?php if ($visa_type !== '') : ?>
+                    <p class="pi-visa-type"><?php echo esc_html($visa_type); ?></p>
+                <?php endif; ?>
+                <?php if (has_excerpt()) : ?>
+                    <p class="pi-lead"><?php echo esc_html(get_the_excerpt()); ?></p>
+                <?php endif; ?>
+                <div class="pi-actions">
+                    <a class="pi-button" href="<?php echo esc_url('https://www.perainvestment.com/contact-us/'); ?>"><?php esc_html_e('Talk to an expert', 'pera-investment'); ?></a>
+                    <?php if ($sections[2][2] || $sections[2][3]) : ?>
+                        <a class="pi-button pi-button-outline" href="#options"><?php esc_html_e('See investment options', 'pera-investment'); ?></a>
+                    <?php endif; ?>
+                </div>
+            </div>
+        </section>
+
+        <div class="pi-wrap pi-content">
+            <?php if ($field('summary_heading') || $field('summary_text')) : ?>
+                <section class="pi-card">
+                    <h2><?php echo esc_html($field('summary_heading') ?: __('Programme summary', 'pera-investment')); ?></h2>
+                    <?php echo pera_investment_programme_markup($field('summary_text')); ?>
+                </section>
+            <?php endif; ?>
+            <dl class="pi-facts">
+                <?php foreach ($facts as list($label, $value)) : ?>
+                    <?php if (trim((string) $value) !== '') : ?>
+                        <div class="pi-fact">
+                            <dt><?php echo esc_html($label ?: __('Programme benefit', 'pera-investment')); ?></dt>
+                            <dd><?php echo esc_html($value); ?></dd>
+                        </div>
+                    <?php endif; ?>
+                <?php endforeach; ?>
+            </dl>
+            <?php foreach ($sections as list($id, $heading, $summary, $body)) : ?>
+                <?php if (trim((string) $summary) === '' && trim((string) $body) === '') { continue; } ?>
+                <section id="<?php echo esc_attr($id); ?>" class="pi-card">
+                    <h2><?php echo esc_html($heading); ?></h2>
+                    <?php echo pera_investment_programme_markup($summary); ?>
+                    <?php echo pera_investment_programme_markup($body); ?>
+                </section>
+            <?php endforeach; ?>
+        </div>
+    </main>
+<?php endwhile;
+get_footer();
