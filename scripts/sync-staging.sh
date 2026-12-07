@@ -18,7 +18,7 @@ if (( $# > 1 )); then
 fi
 
 repo_root=$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)
-site_root=/sites/perainvestmstg
+site_root=$(realpath -e /sites/perainvestmstg)
 theme_path=wp-content/themes/pera-investment
 destination="$site_root/$theme_path"
 
