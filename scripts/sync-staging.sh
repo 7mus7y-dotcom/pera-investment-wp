@@ -18,20 +18,13 @@ if (( $# > 1 )); then
 fi
 
 repo_root=$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)
-site_root=$(realpath -e /sites/perainvestmstg)
+remote=perainvestmstg@perainvestmstg.ssh.wpengine.net
+ssh_key=${WPE_SSH_KEY:-$HOME/.ssh/wpengine_ed25519}
 theme_path=wp-content/themes/pera-investment
-destination="$site_root/$theme_path"
-
-if [[ ! -f "$site_root/wp-config.php" ||
-      ! -d "$site_root/wp-content/themes" ||
-      "$(realpath -m "$destination")" != "$destination" ]]; then
-    printf 'Expected the WordPress staging theme path at %s.\n' "$destination" >&2
-    exit 1
-fi
 
 revision=$(git -C "$repo_root" rev-parse HEAD)
 if ! git -C "$repo_root" cat-file -e "$revision:$theme_path/style.css" 2>/dev/null; then
-    printf 'The staged theme has not been committed at %s in %s.\n' "$theme_path" "$revision" >&2
+    printf 'The theme has not been committed at %s in %s.\n' "$theme_path" "$revision" >&2
     exit 1
 fi
 
@@ -39,6 +32,23 @@ export_dir=$(mktemp -d)
 trap 'rm -rf -- "$export_dir"' EXIT
 git -C "$repo_root" archive "$revision" "$theme_path" | tar -xf - -C "$export_dir"
 
-printf 'Syncing %s to %s\n' "$revision" "$destination"
-rsync -rlt --itemize-changes --delete "${sync_options[@]}" -- \
-    "$export_dir/$theme_path/" "$destination/"
+# Resolve the site alias on the server and reject a redirected theme destination.
+destination=$(ssh -i "$ssh_key" -o IdentitiesOnly=yes "$remote" '
+    set -eu
+    root=$(realpath -e /sites/perainvestmstg)
+    target="$root/wp-content/themes/pera-investment"
+    test -f "$root/wp-config.php"
+    test -d "$root/wp-content/themes"
+    test "$(realpath -m "$target")" = "$target"
+    printf "%s\\n" "$target"
+')
+if [[ "$destination" != /nas/content/live/perainvestmstg/wp-content/themes/pera-investment &&
+      "$destination" != /sites/perainvestmstg/wp-content/themes/pera-investment ]]; then
+    printf 'Unexpected staging path: %s\n' "$destination" >&2
+    exit 1
+fi
+
+printf -v ssh_command 'ssh -i %q -o IdentitiesOnly=yes' "$ssh_key"
+printf 'Syncing %s to %s:%s\n' "$revision" "$remote" "$destination"
+rsync -rlt --itemize-changes --delete -e "$ssh_command" "${sync_options[@]}" -- \
+    "$export_dir/$theme_path/" "$remote:$destination/"
