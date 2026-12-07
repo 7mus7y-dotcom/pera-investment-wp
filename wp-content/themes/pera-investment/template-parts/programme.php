@@ -1,14 +1,14 @@
 <?php
+$programme = get_queried_object();
 get_header();
 
-while (have_posts()) :
-    the_post();
-    $post_id = get_the_ID();
+if ($programme instanceof WP_Post && in_array($programme->post_type, array('citizenship', 'residency'), true)) :
+    $post_id = $programme->ID;
     $field = static function ($name) use ($post_id) {
         return get_post_meta($post_id, $name, true);
     };
     $hero_id = (int) $field('hero_image');
-    $is_residency = !empty($args['residency']);
+    $is_residency = $programme->post_type === 'residency';
     $visa_type = $is_residency ? trim((string) $field('visa_type')) : '';
     $facts = array(
         $is_residency
@@ -37,12 +37,12 @@ while (have_posts()) :
             <?php endif; ?>
             <div class="pi-wrap pi-hero-content">
                 <p><?php echo esc_html($is_residency ? __('Residency by investment', 'pera-investment') : __('Citizenship by investment', 'pera-investment')); ?></p>
-                <h1><?php the_title(); ?></h1>
+                <h1><?php echo esc_html(get_the_title($post_id)); ?></h1>
                 <?php if ($visa_type !== '') : ?>
                     <p class="pi-visa-type"><?php echo esc_html($visa_type); ?></p>
                 <?php endif; ?>
-                <?php if (has_excerpt()) : ?>
-                    <p class="pi-lead"><?php echo esc_html(get_the_excerpt()); ?></p>
+                <?php if (has_excerpt($post_id)) : ?>
+                    <p class="pi-lead"><?php echo esc_html(get_the_excerpt($post_id)); ?></p>
                 <?php endif; ?>
                 <div class="pi-actions">
                     <a class="pi-button" href="<?php echo esc_url('https://www.perainvestment.com/contact-us/'); ?>"><?php esc_html_e('Talk to an expert', 'pera-investment'); ?></a>
@@ -70,9 +70,9 @@ while (have_posts()) :
                     <?php endif; ?>
                 <?php endforeach; ?>
             </dl>
-            <?php foreach ($sections as list($id, $heading, $summary, $body)) : ?>
+            <?php foreach ($sections as list($section_id, $heading, $summary, $body)) : ?>
                 <?php if (trim((string) $summary) === '' && trim((string) $body) === '') { continue; } ?>
-                <section id="<?php echo esc_attr($id); ?>" class="pi-card">
+                <section id="<?php echo esc_attr($section_id); ?>" class="pi-card">
                     <h2><?php echo esc_html($heading); ?></h2>
                     <?php echo pera_investment_programme_markup($summary); ?>
                     <?php echo pera_investment_programme_markup($body); ?>
@@ -80,5 +80,5 @@ while (have_posts()) :
             <?php endforeach; ?>
         </div>
     </main>
-<?php endwhile;
+<?php endif;
 get_footer();
