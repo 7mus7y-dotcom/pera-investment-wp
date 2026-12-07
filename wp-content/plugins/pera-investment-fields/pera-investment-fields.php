@@ -1,11 +1,13 @@
 <?php
 /**
  * Plugin Name: Pera Investment Programme Fields
- * Description: Native programme field editor compatible with existing Citizenship and Residency post metadata.
+ * Description: Registers Citizenship and Residency and provides their native programme field editor.
  * Version: 0.1.0
  */
 
 defined('ABSPATH') || exit;
+
+require_once __DIR__ . '/post-types.php';
 
 function pera_investment_field_schema($post_type) {
     static $schema;
