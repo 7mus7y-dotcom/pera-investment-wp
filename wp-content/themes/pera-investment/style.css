@@ -1,0 +1,50 @@
+/*
+Theme Name: Pera Investment
+Description: Pera Investment citizenship programme pilot.
+Version: 0.1.0
+Requires PHP: 7.4
+Text Domain: pera-investment
+*/
+
+/* Palette, panel geometry and page width adapted from Pera Property. */
+:root {
+    --brand: #002d72;
+    --brand-blue: #043673;
+    --brand-yellow: #ffed00;
+    --text: #222222;
+    --bg-soft: #f7f7f7;
+    --border-neutral: #e5e7eb;
+    --radius-lg: 16px;
+    --container: 1200px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; color: var(--text); background: var(--bg-soft); font: 1rem/1.65 Montserrat, system-ui, sans-serif; }
+a { color: var(--brand); }
+a:focus-visible { outline: 3px solid #0056b3; outline-offset: 4px; }
+.pi-wrap { width: min(var(--container), calc(100% - 2.5rem)); margin-inline: auto; }
+.pi-header, .pi-footer { background: white; padding-block: 1.15rem; }
+.pi-header-inner, .pi-header nav, .pi-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+.pi-header-inner { justify-content: space-between; }
+.pi-brand, .pi-header nav a { text-decoration: none; font-weight: 700; }
+.pi-hero { position: relative; isolation: isolate; overflow: hidden; background: var(--brand-blue); color: white; }
+.pi-hero-image, .pi-hero::after { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pi-hero-image { object-fit: cover; z-index: -2; }
+.pi-hero::after { content: ''; z-index: -1; background: linear-gradient(90deg, rgba(0, 22, 56, .93), rgba(0, 22, 56, .64)); }
+.pi-hero-content { padding-block: clamp(3rem, 9vw, 8rem); }
+.pi-hero-content h1 { margin: .2em 0; font-size: clamp(2.5rem, 8vw, 5rem); line-height: 1.05; }
+.pi-lead { max-width: 46rem; font-size: clamp(1.05rem, 2vw, 1.3rem); }
+.pi-actions { margin-top: 1.6rem; }
+.pi-button { display: inline-flex; min-height: 44px; align-items: center; padding: .55rem 1rem; border: 1px solid transparent; border-radius: 8px; background: var(--brand-yellow); color: #172234; font-weight: 700; text-decoration: none; }
+.pi-button-outline { border-color: currentColor; background: transparent; color: white; }
+.pi-hero a:focus-visible { outline-color: white; }
+.pi-content { display: grid; gap: 1.25rem; max-width: 60rem; padding-block: clamp(1.5rem, 4vw, 3rem); }
+.pi-card, .pi-fact { padding: clamp(1rem, 3vw, 2rem); border: 1px solid var(--border-neutral); border-radius: var(--radius-lg); background: white; }
+.pi-card { scroll-margin-block-start: 2rem; }
+.pi-card h2, .pi-card h3 { color: var(--brand-blue); line-height: 1.25; }
+.pi-card > :first-child { margin-top: 0; }
+.pi-card > :last-child { margin-bottom: 0; }
+.pi-card img { max-width: 100%; height: auto; }
+.pi-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .75rem; margin: 0; }
+.pi-facts:empty { display: none; }
+.pi-fact { display: flex; flex-direction: column-reverse; gap: .25rem; }
+.pi-fact dd { margin: 0; color: var(--brand-blue); font-size: 1.55rem; font-weight: 700; line-height: 1.2; }
