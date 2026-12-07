@@ -5,10 +5,9 @@ while (have_posts()) :
     the_post();
     $post_id = get_the_ID();
     $field = static function ($name) use ($post_id) {
-        return function_exists('get_field') ? get_field($name, $post_id) : '';
+        return get_post_meta($post_id, $name, true);
     };
-    $hero = $field('hero_image');
-    $hero_id = is_array($hero) ? (int) ($hero['ID'] ?? 0) : (int) $hero;
+    $hero_id = (int) $field('hero_image');
     $facts = array(
         'visa_free_countries' => __('Visa-free countries', 'pera-investment'),
         'minimum_requirement' => __('Minimum investment', 'pera-investment'),

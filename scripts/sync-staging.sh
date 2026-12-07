@@ -21,34 +21,41 @@ repo_root=$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)
 remote=perainvestmstg@perainvestmstg.ssh.wpengine.net
 ssh_key=${WPE_SSH_KEY:-$HOME/.ssh/wpengine_ed25519}
 theme_path=wp-content/themes/pera-investment
+plugin_path=wp-content/plugins/pera-investment-fields
 
 revision=$(git -C "$repo_root" rev-parse HEAD)
-if ! git -C "$repo_root" cat-file -e "$revision:$theme_path/style.css" 2>/dev/null; then
-    printf 'The theme has not been committed at %s in %s.\n' "$theme_path" "$revision" >&2
-    exit 1
-fi
+for entry in "$theme_path/style.css" "$plugin_path/pera-investment-fields.php"; do
+    if ! git -C "$repo_root" cat-file -e "$revision:$entry" 2>/dev/null; then
+        printf 'Missing %s in %s.\n' "$entry" "$revision" >&2
+        exit 1
+    fi
+done
 
 export_dir=$(mktemp -d)
 trap 'rm -rf -- "$export_dir"' EXIT
-git -C "$repo_root" archive "$revision" "$theme_path" | tar -xf - -C "$export_dir"
+git -C "$repo_root" archive "$revision" "$theme_path" "$plugin_path" | tar -xf - -C "$export_dir"
 
-# Resolve the site alias on the server and reject a redirected theme destination.
-destination=$(ssh -i "$ssh_key" -o IdentitiesOnly=yes "$remote" '
+site_root=$(ssh -i "$ssh_key" -o IdentitiesOnly=yes "$remote" '
     set -eu
     root=$(realpath -e /sites/perainvestmstg)
-    target="$root/wp-content/themes/pera-investment"
     test -f "$root/wp-config.php"
-    test -d "$root/wp-content/themes"
-    test "$(realpath -m "$target")" = "$target"
-    printf "%s\\n" "$target"
+    for path in wp-content/themes/pera-investment wp-content/plugins/pera-investment-fields; do
+        target="$root/$path"
+        test -d "$(dirname "$target")"
+        test "$(realpath -m "$target")" = "$target"
+    done
+    printf "%s\n" "$root"
 ')
-if [[ "$destination" != /nas/content/live/perainvestmstg/wp-content/themes/pera-investment &&
-      "$destination" != /sites/perainvestmstg/wp-content/themes/pera-investment ]]; then
-    printf 'Unexpected staging path: %s\n' "$destination" >&2
+if [[ "$site_root" != /nas/content/live/perainvestmstg &&
+      "$site_root" != /sites/perainvestmstg ]]; then
+    printf 'Unexpected staging path: %s\n' "$site_root" >&2
     exit 1
 fi
 
 printf -v ssh_command 'ssh -i %q -o IdentitiesOnly=yes' "$ssh_key"
-printf 'Syncing %s to %s:%s\n' "$revision" "$remote" "$destination"
-rsync -rlt --itemize-changes --delete -e "$ssh_command" "${sync_options[@]}" -- \
-    "$export_dir/$theme_path/" "$remote:$destination/"
+for path in "$theme_path" "$plugin_path"; do
+    destination="$remote:$site_root/$path/"
+    printf 'Syncing %s to %s\n' "$revision" "$destination"
+    rsync -rlt --itemize-changes --delete -e "$ssh_command" "${sync_options[@]}" -- \
+        "$export_dir/$path/" "$destination"
+done
