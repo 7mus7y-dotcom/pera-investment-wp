@@ -6,7 +6,26 @@ Requires PHP: 7.4
 Text Domain: pera-investment
 */
 
-/* Palette, panel geometry and page width adapted from Pera Property. */
+/* Montserrat, buttons, feature cards and content panels from Pera Property. */
+@font-face {
+    font-family: Montserrat;
+    src: url('fonts/Montserrat-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
+}
+@font-face {
+    font-family: Montserrat;
+    src: url('fonts/Montserrat-Bold.woff2') format('woff2');
+    font-weight: 700;
+    font-display: swap;
+}
+@font-face {
+    font-family: Montserrat;
+    src: url('fonts/Montserrat-ExtraBold.woff2') format('woff2');
+    font-weight: 800;
+    font-display: swap;
+}
+
 :root {
     --brand: #002d72;
     --brand-blue: #043673;
@@ -14,7 +33,9 @@ Text Domain: pera-investment
     --text: #222222;
     --bg-soft: #f7f7f7;
     --border-neutral: #e5e7eb;
-    --radius-lg: 16px;
+    --border-neutral-soft: #e2e8f0;
+    --inverse: #fff;
+    --radius-xl: 24px;
     --container: 1200px;
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -34,18 +55,62 @@ a:focus-visible { outline: 3px solid #0056b3; outline-offset: 4px; }
 .pi-hero-content h1 { margin: .2em 0; font-size: clamp(2.5rem, 8vw, 5rem); line-height: 1.05; }
 .pi-lead { max-width: 46rem; font-size: clamp(1.05rem, 2vw, 1.3rem); }
 .pi-actions { margin-top: 1.6rem; }
-.pi-button { display: inline-flex; min-height: 44px; align-items: center; padding: .55rem 1rem; border: 1px solid transparent; border-radius: 8px; background: var(--brand-yellow); color: #172234; font-weight: 700; text-decoration: none; }
-.pi-button-outline { border-color: currentColor; background: transparent; color: white; }
+/* Pera Property solid/ghost pill buttons, adapted for the programme hero. */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 15px;
+    border-radius: 999px;
+    border: 1px solid var(--btn-color);
+    font-size: .95rem;
+    font-weight: 700;
+    line-height: 1.15;
+    text-decoration: none;
+    transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+.btn--solid { background: var(--btn-color); color: var(--brand); }
+.btn--solid:hover { background: var(--inverse); color: var(--brand); border-color: var(--inverse); }
+.btn--ghost { background: rgba(255, 255, 255, .08); color: var(--btn-color); border-color: rgba(255, 255, 255, .55); }
+.btn--ghost:hover { background: var(--inverse); color: var(--brand); border-color: var(--inverse); }
+.btn--yellow { --btn-color: var(--brand-yellow); }
+.btn--white { --btn-color: var(--inverse); }
 .pi-hero a:focus-visible { outline-color: white; }
-.pi-content { display: grid; gap: 1.25rem; max-width: 60rem; padding-block: clamp(1.5rem, 4vw, 3rem); }
-.pi-card, .pi-fact { padding: clamp(1rem, 3vw, 2rem); border: 1px solid var(--border-neutral); border-radius: var(--radius-lg); background: white; }
-.pi-card { scroll-margin-block-start: 2rem; }
-.pi-card h2, .pi-card h3 { color: var(--brand-blue); line-height: 1.25; }
-.pi-card > :first-child { margin-top: 0; }
-.pi-card > :last-child { margin-bottom: 0; }
-.pi-card img { max-width: 100%; height: auto; }
-.pi-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .75rem; margin: 0; }
-.pi-facts:empty { display: none; }
-.pi-fact { display: flex; flex-direction: column-reverse; gap: .25rem; }
-.pi-fact dd { margin: 0; color: var(--brand-blue); font-size: 1.55rem; font-weight: 700; line-height: 1.2; }
+
+.pi-programme-kind { display: flex; align-items: center; gap: .5rem; font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.pi-programme-flag { width: 28px; height: 20px; object-fit: contain; }
+.pi-hero-content h1 { font-weight: 800; }
 .pi-visa-type { margin: .4rem 0; font-size: clamp(1.15rem, 2.5vw, 1.65rem); font-weight: 700; }
+
+.pi-content { display: grid; gap: 1.25rem; max-width: 60rem; padding-block: clamp(1.5rem, 4vw, 3rem); }
+.pi-programme-content { position: relative; z-index: 1; margin-top: clamp(-3rem, -4vw, -1.25rem); padding-top: 0; }
+.pi-hero-content { padding-bottom: clamp(5rem, 10vw, 9rem); }
+.content-panel-box {
+    min-width: 0;
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+    border: 1px solid var(--border-neutral);
+    border-radius: var(--radius-xl);
+    background: var(--inverse);
+}
+.pi-overview { box-shadow: 0 14px 36px rgba(15, 23, 42, .08); }
+.pi-overview h2, .pi-card h2, .pi-card h3, .pi-overview h3 { color: var(--brand-blue); line-height: 1.25; }
+.pi-overview > h2 { margin-top: 0; }
+.pi-overview > :last-child, .pi-card > :last-child { margin-bottom: 0; }
+.pi-overview img, .pi-card img { max-width: 100%; height: auto; }
+.pi-card { scroll-margin-block-start: 2rem; }
+.feature-card-header { display: flex; align-items: center; gap: .75rem; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border-neutral); }
+.feature-card-header h2 { margin: 0; }
+.feature-card { display: flex; flex-direction: column; padding: 18px 20px; border: 1px solid var(--border-neutral-soft); border-radius: var(--radius-xl); background: var(--inverse); }
+
+.pi-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .75rem; margin-block: 0 1.25rem; }
+.pi-fact { gap: .25rem; background: var(--bg-soft); }
+.pi-fact dt { order: 2; font-size: .85rem; }
+.pi-fact dd { margin: 0; color: var(--brand-blue); font-size: 1.5rem; font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; }
+
+@media (max-width: 480px) {
+    .pi-wrap { width: calc(100% - 1.5rem); }
+    .pi-actions { gap: .5rem; }
+    .content-panel-box { border-radius: 16px; }
+    .pi-fact { border-radius: 16px; }
+}
