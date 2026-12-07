@@ -35,7 +35,7 @@ export_dir=$(mktemp -d)
 trap 'rm -rf -- "$export_dir"' EXIT
 git -C "$repo_root" archive "$revision" "$theme_path" "$plugin_path" | tar -xf - -C "$export_dir"
 
-site_root=$(ssh -i "$ssh_key" -o IdentitiesOnly=yes "$remote" '
+site_root=$(ssh -i "$ssh_key" -o IdentitiesOnly=yes "$remote" bash -s <<'CHECK_STAGING'
     set -eu
     root=$(realpath -e /sites/perainvestmstg)
     test -f "$root/wp-config.php"
@@ -45,7 +45,8 @@ site_root=$(ssh -i "$ssh_key" -o IdentitiesOnly=yes "$remote" '
         test "$(realpath -m "$target")" = "$target"
     done
     printf "%s\n" "$root"
-')
+CHECK_STAGING
+)
 if [[ "$site_root" != /nas/content/live/perainvestmstg &&
       "$site_root" != /sites/perainvestmstg ]]; then
     printf 'Unexpected staging path: %s\n' "$site_root" >&2
