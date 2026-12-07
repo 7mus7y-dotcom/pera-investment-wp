@@ -117,3 +117,62 @@ body.pi-menu-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
     .pi-offcanvas[open], [dir="rtl"] .pi-offcanvas[open] { animation: none; }
 }
+
+/* Sticky header and scroll glass adapted from Pera Property's header. */
+.pi-header {
+    --pi-header-ink: var(--brand);
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1000;
+}
+.admin-bar .pi-header { inset-block-start: var(--wp-admin--admin-bar--height, 32px); }
+.pi-header :is(.pi-brand, .pi-header-actions) {
+    padding: .2rem .55rem;
+    border-radius: 999px;
+    color: var(--pi-header-ink);
+    transition: background-color .35s ease, box-shadow .35s ease, color .35s ease;
+}
+.pi-header .pi-header-control {
+    color: inherit;
+    border-color: transparent;
+    background: transparent;
+}
+.pi-header .pi-header-control:hover { border-color: currentColor; }
+.pi-header.is-scrolled { background: transparent; }
+.pi-header.is-scrolled :is(.pi-brand, .pi-header-actions) {
+    background: var(--pi-header-glass, rgba(255, 255, 255, .86));
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16), 0 4px 10px rgba(15, 23, 42, .18);
+    -webkit-backdrop-filter: blur(12px) saturate(120%);
+    backdrop-filter: blur(12px) saturate(120%);
+}
+
+:is(.single-citizenship, .single-residency) .pi-header:not(.is-scrolled) {
+    --pi-header-ink: #fff;
+    background: transparent;
+}
+:is(.single-citizenship, .single-residency) .pi-hero {
+    margin-block-start: calc(-1 * var(--pi-header-height, 88px));
+    padding-block-start: var(--pi-header-height, 88px);
+}
+:is(.single-citizenship, .single-residency) .pi-header:not(.is-scrolled) .pi-site-logo,
+.pi-offcanvas .pi-site-logo {
+    filter: brightness(0) invert(1);
+}
+:is(.single-citizenship, .single-residency) .pi-header:not(.is-scrolled) :is(.pi-brand, .pi-header-control):focus-visible {
+    outline-color: white;
+}
+.pi-card { scroll-margin-block-start: calc(var(--pi-header-height, 88px) + 1rem); }
+
+@media (prefers-color-scheme: dark) {
+    .pi-header.is-scrolled {
+        --pi-header-ink: #fff;
+        --pi-header-glass: rgba(15, 23, 42, .86);
+    }
+    .pi-header.is-scrolled .pi-site-logo { filter: brightness(0) invert(1); }
+}
+@media (max-width: 600px) {
+    .admin-bar .pi-header { inset-block-start: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .pi-header :is(.pi-brand, .pi-header-actions) { transition: none; }
+}
