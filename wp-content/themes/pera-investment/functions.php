@@ -7,7 +7,8 @@ add_action('after_setup_theme', static function () {
 });
 
 add_action('wp_enqueue_scripts', static function () {
-    wp_enqueue_style('pera-investment', get_stylesheet_uri(), array(), wp_get_theme()->get('Version'));
+    $stylesheet_modified = filemtime(get_stylesheet_directory() . '/style.css');
+    wp_enqueue_style('pera-investment', get_stylesheet_uri(), array(), (string) $stylesheet_modified);
 });
 
 /**

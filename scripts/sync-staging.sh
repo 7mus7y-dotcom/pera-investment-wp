@@ -57,6 +57,6 @@ printf -v ssh_command 'ssh -i %q -o IdentitiesOnly=yes' "$ssh_key"
 for path in "$theme_path" "$plugin_path"; do
     destination="$remote:$site_root/$path/"
     printf 'Syncing %s to %s\n' "$revision" "$destination"
-    rsync -rlt --itemize-changes --delete -e "$ssh_command" "${sync_options[@]}" -- \
+    rsync -rltp --chmod=D775,F664 --itemize-changes --delete -e "$ssh_command" "${sync_options[@]}" -- \
         "$export_dir/$path/" "$destination"
 done
