@@ -8,6 +8,7 @@
 defined('ABSPATH') || exit;
 
 require_once __DIR__ . '/post-types.php';
+require_once __DIR__ . '/enquiries.php';
 
 function pera_investment_field_schema($post_type) {
     static $schema;

@@ -51,7 +51,7 @@ if ($programme instanceof WP_Post && in_array($programme->post_type, array('citi
                     <p class="pi-lead"><?php echo esc_html(get_the_excerpt($post_id)); ?></p>
                 <?php endif; ?>
                 <div class="pi-actions">
-                    <a class="btn btn--solid btn--yellow" href="<?php echo esc_url('https://www.perainvestment.com/contact-us/'); ?>"><?php esc_html_e('Talk to an expert', 'pera-investment'); ?></a>
+                    <a class="btn btn--solid btn--yellow" href="<?php echo esc_url(add_query_arg('programme', $post_id, pera_investment_nav_url('/contact-us/')) . '#enquiry-form'); ?>"><?php esc_html_e('Talk to an expert', 'pera-investment'); ?></a>
                     <?php if ($sections[2][2] || $sections[2][3]) : ?>
                         <a class="btn btn--ghost btn--white" href="#options"><?php esc_html_e('See investment options', 'pera-investment'); ?></a>
                     <?php endif; ?>
