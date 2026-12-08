@@ -113,3 +113,60 @@ a:focus-visible { outline: 3px solid #0056b3; outline-offset: 4px; }
     .content-panel-box { border-radius: 16px; }
     .pi-fact { border-radius: 16px; }
 }
+
+/* Citizenship and residency archive */
+.pi-archive-hero {
+    padding-block: clamp(2.5rem, 7vw, 5rem);
+    background: var(--brand);
+    color: var(--inverse);
+}
+.pi-archive-hero h1 {
+    margin: 0;
+    font-size: clamp(2rem, 5vw, 3.75rem);
+    line-height: 1.1;
+}
+.pi-archive-hero p { max-width: 62ch; }
+.pi-archive-content {
+    padding-block: clamp(1.75rem, 4vw, 3rem);
+    scroll-margin-block-start: var(--pi-header-height, 88px);
+}
+.pi-archive-content h2 { margin-top: 0; color: var(--brand); }
+.pi-programme-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: clamp(.85rem, 2vw, 1.4rem);
+}
+.pi-programme-card {
+    padding: 0;
+    border-color: var(--border-neutral-soft);
+    box-shadow: 0 14px 36px rgba(15, 23, 42, .08);
+}
+.pi-programme-card:hover, .pi-programme-card:focus-within { border-color: var(--brand); }
+.pi-programme-card-link {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    border-radius: inherit;
+    overflow: hidden;
+    color: var(--text);
+    text-decoration: none;
+}
+.pi-programme-card-image { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.pi-programme-card-body { display: flex; flex: 1; flex-direction: column; gap: .55rem; padding: 1.15rem 1.25rem; }
+.pi-programme-card-body p, .pi-programme-card-heading h3 { margin: 0; }
+.pi-programme-card-heading { display: flex; align-items: center; gap: .55rem; color: var(--brand); }
+.pi-programme-card-link:hover h3 { text-decoration: underline; }
+.pi-programme-card-visa { color: var(--brand-blue); font-weight: 700; }
+.pi-programme-card-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr));
+    gap: .55rem;
+    margin: auto 0 0;
+    padding-top: .75rem;
+    border-top: 1px solid var(--border-neutral);
+}
+.pi-programme-card-facts dt { font-size: .75rem; }
+.pi-programme-card-facts dd { margin: 0; color: var(--brand-blue); font-weight: 700; }
+.pi-archive-content .nav-links { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem; }
+.pi-archive-content .page-numbers { padding: .3rem .6rem; }
+.pi-archive-content .page-numbers.current { background: var(--brand); border-radius: .4rem; color: var(--inverse); }
