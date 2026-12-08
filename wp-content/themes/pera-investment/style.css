@@ -207,3 +207,9 @@ a:focus-visible { outline: 3px solid #0056b3; outline-offset: 4px; }
 .pi-programme-faq > div + div { margin-top: 1rem; }
 .pi-programme-faq dt { color: var(--brand-blue); font-weight: 700; }
 .pi-programme-faq dd { margin: .2rem 0 0; }
+
+.pi-home-sections { display: grid; gap: clamp(2rem, 5vw, 4rem); padding-block: clamp(2rem, 5vw, 4rem); }
+.pi-home-programmes { scroll-margin-block-start: calc(var(--pi-header-height, 88px) + 1rem); }
+.pi-home-section-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .65rem 1.25rem; }
+.pi-home-programmes > .pi-home-section-header { margin-bottom: 1rem; }
+.pi-home-section-header h2 { margin: 0; color: var(--brand-blue); line-height: 1.25; }
