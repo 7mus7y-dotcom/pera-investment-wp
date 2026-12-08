@@ -170,3 +170,35 @@ a:focus-visible { outline: 3px solid #0056b3; outline-offset: 4px; }
 .pi-archive-content .nav-links { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem; }
 .pi-archive-content .page-numbers { padding: .3rem .6rem; }
 .pi-archive-content .page-numbers.current { background: var(--brand); border-radius: .4rem; color: var(--inverse); }
+
+/* Pera Property contact panels and enquiry controls. */
+.pi-contact-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(1rem, 3vw, 2rem);
+    padding-block: clamp(1.5rem, 4vw, 3rem);
+}
+.pi-contact-layout h2 { margin-top: 0; color: var(--brand-blue); }
+.pi-contact-layout #enquiry-form { scroll-margin-block-start: calc(var(--pi-header-height, 88px) + 1rem); }
+.pi-contact-card { margin-bottom: .75rem; color: var(--brand); font-weight: 700; text-decoration: none; }
+.pi-contact-card:hover { border-color: var(--brand); text-decoration: underline; }
+.pi-enquiry-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.pi-enquiry-form label { display: block; margin-bottom: .25rem; font-weight: 700; }
+.pi-enquiry-form :is(input:not([type="checkbox"]), select, textarea) {
+    width: 100%;
+    min-height: 44px;
+    padding: .6rem .7rem;
+    border: 1px solid var(--border-neutral-soft);
+    border-radius: 8px;
+    background: var(--inverse);
+    color: var(--text);
+    font: inherit;
+}
+.pi-enquiry-form textarea { resize: vertical; }
+.pi-enquiry-wide { grid-column: 1 / -1; }
+.pi-enquiry-notice { padding: .75rem 1rem; border-inline-start: 3px solid var(--brand); background: var(--bg-soft); }
+.pi-enquiry-form .btn { cursor: pointer; }
+@media (max-width: 768px) {
+    .pi-contact-layout, .pi-enquiry-form { grid-template-columns: minmax(0, 1fr); }
+}
