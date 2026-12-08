@@ -29,6 +29,7 @@ function pera_investment_field_schema($post_type) {
 
 add_action('add_meta_boxes', static function ($post_type) {
     if (pera_investment_field_schema($post_type)) {
+        remove_meta_box('postcustom', $post_type, 'normal');
         add_meta_box('pera-investment-fields', 'Programme fields', 'pera_investment_render_fields', $post_type);
     }
 });
