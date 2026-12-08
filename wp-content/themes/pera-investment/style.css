@@ -202,3 +202,8 @@ a:focus-visible { outline: 3px solid #0056b3; outline-offset: 4px; }
 @media (max-width: 768px) {
     .pi-contact-layout, .pi-enquiry-form { grid-template-columns: minmax(0, 1fr); }
 }
+
+.pi-programme-faq { margin: 0; }
+.pi-programme-faq > div + div { margin-top: 1rem; }
+.pi-programme-faq dt { color: var(--brand-blue); font-weight: 700; }
+.pi-programme-faq dd { margin: .2rem 0 0; }

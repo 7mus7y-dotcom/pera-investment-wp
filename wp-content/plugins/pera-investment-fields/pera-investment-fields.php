@@ -9,13 +9,22 @@ defined('ABSPATH') || exit;
 
 require_once __DIR__ . '/post-types.php';
 require_once __DIR__ . '/enquiries.php';
+require_once __DIR__ . '/programme-seo.php';
 
 function pera_investment_field_schema($post_type) {
     static $schema;
     if ($schema === null) {
         $schema = require __DIR__ . '/fields.php';
     }
-    return $schema[$post_type] ?? array();
+    if (!isset($schema[$post_type])) {
+        return array();
+    }
+
+    return $schema[$post_type] + array(
+        'seo_title' => array('SEO title', 'text'),
+        'seo_meta_description' => array('SEO meta description', 'plain-textarea'),
+        'seo_faq_v2' => array('SEO FAQ', 'plain-textarea'),
+    );
 }
 
 add_action('add_meta_boxes', static function ($post_type) {
@@ -41,7 +50,7 @@ function pera_investment_render_fields($post) {
         $value = get_post_meta($post->ID, $key, true);
         printf('<tr><th scope="row"><label for="%s">%s</label></th><td>', esc_attr($id), esc_html($label));
 
-        if ($type === 'textarea') {
+        if ($type === 'textarea' || $type === 'plain-textarea') {
             printf('<textarea class="large-text" rows="5" id="%s" name="%s">%s</textarea>', esc_attr($id), esc_attr($name), esc_textarea($value));
         } elseif ($type === 'image') {
             printf('<input type="number" min="0" class="small-text" id="%s" name="%s" value="%s"> ', esc_attr($id), esc_attr($name), esc_attr($value));
@@ -49,6 +58,10 @@ function pera_investment_render_fields($post) {
             printf('<button type="button" class="button" data-pi-clear="%s">Clear</button>', esc_attr($id));
         } else {
             printf('<input type="text" class="regular-text" id="%s" name="%s" value="%s">', esc_attr($id), esc_attr($name), esc_attr($value));
+        }
+
+        if ($key === 'seo_faq_v2') {
+            echo '<p class="description">' . esc_html__('Enter one Question | Answer pair per line. Leave blank to use the existing programme FAQ.', 'pera-investment') . '</p>';
         }
 
         echo '</td></tr>';
@@ -85,6 +98,8 @@ add_action('save_post', static function ($post_id, $post) {
             }
         } elseif ($type === 'textarea') {
             $value = wp_kses_post($raw);
+        } elseif ($type === 'plain-textarea') {
+            $value = sanitize_textarea_field($raw);
         } else {
             $value = sanitize_text_field($raw);
         }

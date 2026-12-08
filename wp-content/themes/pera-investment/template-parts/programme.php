@@ -23,6 +23,9 @@ if ($programme instanceof WP_Post && in_array($programme->post_type, array('citi
     );
     $benefits_key = $is_residency ? 'in_brief' : 'In_brief';
     $eligibility_key = $is_residency ? 'who_can_get_it' : 'Who_can_get_it';
+    $faq_rows = function_exists('pera_investment_parse_programme_faq')
+        ? pera_investment_parse_programme_faq($field('seo_faq_v2'))
+        : array();
     $sections = array(
         array('benefits', $field($benefits_key . '_heading') ?: __('Benefits', 'pera-investment'), '', $field($benefits_key . '_text')),
         array('eligibility', $field($eligibility_key . '_heading') ?: __('Eligibility', 'pera-investment'), '', $field($eligibility_key . '_text')),
@@ -84,11 +87,27 @@ if ($programme instanceof WP_Post && in_array($programme->post_type, array('citi
                 </section>
             <?php endif; ?>
             <?php foreach ($sections as list($section_id, $heading, $summary, $body)) : ?>
-                <?php if (trim((string) $summary) === '' && trim((string) $body) === '') { continue; } ?>
+                <?php
+                $show_structured_faq = $section_id === 'faq' && $faq_rows;
+                if (!$show_structured_faq && trim((string) $summary) === '' && trim((string) $body) === '') {
+                    continue;
+                }
+                ?>
                 <section id="<?php echo esc_attr($section_id); ?>" class="content-panel-box pi-card">
                     <header class="feature-card-header"><h2><?php echo esc_html($heading); ?></h2></header>
                     <?php echo pera_investment_programme_markup($summary); ?>
-                    <?php echo pera_investment_programme_markup($body); ?>
+                    <?php if ($show_structured_faq) : ?>
+                        <dl class="pi-programme-faq">
+                            <?php foreach ($faq_rows as list($question, $answer)) : ?>
+                                <div>
+                                    <dt><?php echo esc_html($question); ?></dt>
+                                    <dd><?php echo esc_html($answer); ?></dd>
+                                </div>
+                            <?php endforeach; ?>
+                        </dl>
+                    <?php else : ?>
+                        <?php echo pera_investment_programme_markup($body); ?>
+                    <?php endif; ?>
                 </section>
             <?php endforeach; ?>
         </div>
