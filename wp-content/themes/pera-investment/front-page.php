@@ -1,4 +1,10 @@
 <?php
+if (isset($_GET['homepage-preview']) && $_GET['homepage-preview'] === '1') {
+    add_filter('wp_robots', 'wp_robots_no_robots');
+    get_template_part('template-parts/homepage-preview');
+    return;
+}
+
 $hero_id = (int) get_post_thumbnail_id(get_queried_object_id());
 $programme_groups = array(
     'residency' => array(__('Residency by investment', 'pera-investment'), '/residency/'),
