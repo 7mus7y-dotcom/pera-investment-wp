@@ -41,3 +41,33 @@ function pera_investment_parse_programme_faq($source) {
 
     return $rows;
 }
+
+add_action('wp_head', static function () {
+    if (!is_singular(array('citizenship', 'residency'))) {
+        return;
+    }
+
+    $rows = pera_investment_parse_programme_faq(get_post_meta(get_queried_object_id(), 'seo_faq_v2', true));
+    if (!$rows) {
+        return;
+    }
+
+    $entities = array();
+    foreach ($rows as list($question, $answer)) {
+        $entities[] = array(
+            '@type' => 'Question',
+            'name' => $question,
+            'acceptedAnswer' => array('@type' => 'Answer', 'text' => $answer),
+        );
+    }
+
+    $schema = wp_json_encode(array(
+        '@context' => 'https://schema.org',
+        '@type' => 'FAQPage',
+        'mainEntity' => $entities,
+    ), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
+
+    if ($schema !== false) {
+        echo '<script type="application/ld+json">' . $schema . "</script>\n";
+    }
+});
