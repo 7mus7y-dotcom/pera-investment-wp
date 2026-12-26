@@ -203,10 +203,6 @@ a:focus-visible { outline: 3px solid #0056b3; outline-offset: 4px; }
     .pi-contact-layout, .pi-enquiry-form { grid-template-columns: minmax(0, 1fr); }
 }
 
-.pi-programme-faq { margin: 0; }
-.pi-programme-faq > div + div { margin-top: 1rem; }
-.pi-programme-faq dt { color: var(--brand-blue); font-weight: 700; }
-.pi-programme-faq dd { margin: .2rem 0 0; }
 
 .pi-home-sections { display: grid; gap: clamp(2rem, 5vw, 4rem); padding-block: clamp(2rem, 5vw, 4rem); }
 .pi-home-programmes { scroll-margin-block-start: calc(var(--pi-header-height, 88px) + 1rem); }
@@ -214,15 +210,48 @@ a:focus-visible { outline: 3px solid #0056b3; outline-offset: 4px; }
 .pi-home-programmes > .pi-home-section-header { margin-bottom: 1rem; }
 .pi-home-section-header h2 { margin: 0; color: var(--brand-blue); line-height: 1.25; }
 
-.pi-programme-sections { display: grid; gap: 1.25rem; min-width: 0; }
-.pi-programme-nav { padding: .9rem 1.15rem; align-self: start; }
-.pi-programme-nav ul { display: flex; flex-wrap: wrap; gap: .35rem .9rem; margin: 0; padding: 0; list-style: none; }
-.pi-programme-nav a { display: block; padding-block: .25rem; font-weight: 700; overflow-wrap: anywhere; }
+.pi-programme-page .pi-hero-content { max-width: 68rem; }
+.pi-programme-page .pi-lead { max-width: 58ch; }
+.pi-programme-key-facts { position: relative; z-index: 1; margin-block-start: -1.5rem; }
+.pi-programme-key-facts .pi-facts {
+    gap: 0;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--border-neutral);
+    border-radius: var(--radius-xl);
+    background: var(--inverse);
+}
+.pi-programme-key-facts .pi-fact { border: 0; border-radius: 0; background: transparent; }
+.pi-programme-page .pi-programme-content { margin-block-start: 0; padding-block-start: clamp(1.5rem, 4vw, 3rem); }
+.pi-programme-sections { display: grid; gap: clamp(1.5rem, 4vw, 3rem); min-width: 0; }
+.pi-programme-sections > :is(.pi-overview, .pi-card) { padding-block-end: 1.25rem; border-bottom: 1px solid var(--border-neutral); }
+.pi-programme-sections .pi-overview { box-shadow: none; }
+.pi-programme-sections :is(.pi-overview, .pi-card, .pi-programme-enquiry) > h2 { margin-block-start: 0; color: var(--brand-blue); }
+.pi-programme-sections .pi-card h3 { margin-block: 1.5rem .5rem; }
+.pi-programme-sections #options h3 { padding-block-start: .8rem; border-top: 1px solid var(--border-neutral); }
+.pi-programme-nav { align-self: start; }
+.pi-programme-nav ul { display: flex; flex-wrap: wrap; gap: .35rem .9rem; margin: .65rem 0 0; padding: 0; list-style: none; }
+.pi-programme-nav a { display: block; padding-block: .35rem; font-weight: 700; overflow-wrap: anywhere; }
+.pi-programme-nav-desktop { display: none; }
+.pi-programme-nav-mobile { padding: .8rem 1rem; border-block: 1px solid var(--border-neutral); }
+.pi-programme-nav-mobile summary, .pi-programme-faq summary { cursor: pointer; font-weight: 700; color: var(--brand-blue); }
 .pi-programme-content :is(.pi-card, #programme-summary) { scroll-margin-block-start: calc(var(--pi-header-height, 88px) + 1rem); }
+.pi-programme-faq details { padding: .85rem 0; border-bottom: 1px solid var(--border-neutral); }
+.pi-programme-faq details:last-child { border-bottom: 0; }
+.pi-programme-faq p { margin: .55rem 0 0; }
+
+@media (max-width: 640px) {
+    .pi-programme-key-facts .pi-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pi-programme-key-facts .pi-fact { padding: .75rem; }
+    .pi-programme-key-facts .pi-fact:first-child:last-child { grid-column: 1 / -1; }
+    .pi-programme-key-facts .pi-fact dd { font-size: 1.15rem; }
+}
 
 @media (min-width: 960px) {
     .pi-programme-layout { max-width: var(--container); grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); align-items: start; }
     .pi-programme-nav { position: sticky; inset-block-start: calc(var(--pi-header-height, 88px) + 1rem); }
+    .pi-programme-nav-desktop { display: block; }
+    .pi-programme-nav-mobile { display: none; }
     .pi-programme-nav ul { display: grid; gap: .25rem; }
 }
 

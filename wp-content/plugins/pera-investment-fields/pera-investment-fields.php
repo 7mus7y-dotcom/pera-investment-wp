@@ -75,7 +75,7 @@ function pera_investment_render_fields($post) {
         }
 
         if ($key === 'seo_faq_v2') {
-            echo '<p class="description">' . esc_html__('Enter one Question | Answer pair per line. Leave blank to use the existing programme FAQ.', 'pera-investment') . '</p>';
+            echo '<p class="description">' . esc_html__('Enter one Question | Answer pair per line. These rows power the page FAQ and its structured data. Leave blank to display the existing programme FAQ.', 'pera-investment') . '</p>';
         }
 
         echo '</td></tr>';
