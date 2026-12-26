@@ -276,3 +276,23 @@ a:focus-visible { outline: 3px solid #0056b3; outline-offset: 4px; }
     .pi-preview-benefits, .pi-preview-why-with-image { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .pi-preview-process { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem; }
 }
+
+/* Full-width hero and measured header overlap, shared with the Pera Property layout. */
+main > :is(.pi-hero, .pi-archive-hero) {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-items: center;
+    min-height: calc(40vh + var(--pi-header-height, 88px));
+    margin-block-start: calc(-1px - var(--pi-header-height, 88px));
+    padding-block-start: var(--pi-header-height, 88px);
+    overflow: hidden;
+}
+.pi-archive-hero:has(.pi-hero-image)::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: rgba(0, 22, 56, .7);
+}
+.pi-archive-hero h1 { overflow-wrap: anywhere; }
