@@ -35,6 +35,7 @@ export_dir=$(mktemp -d)
 trap 'rm -rf -- "$export_dir"' EXIT
 git -C "$repo_root" archive "$revision" "$theme_path" "$plugin_path" | tar -xf - -C "$export_dir"
 
+printf 'Checking the WP Engine staging connection...\n'
 site_root=$(ssh -i "$ssh_key" -o IdentitiesOnly=yes "$remote" bash -s <<'CHECK_STAGING'
     set -eu
     root=$(realpath -e /sites/perainvestmstg)
@@ -57,6 +58,8 @@ printf -v ssh_command 'ssh -i %q -o IdentitiesOnly=yes' "$ssh_key"
 for path in "$theme_path" "$plugin_path"; do
     destination="$remote:$site_root/$path/"
     printf 'Syncing %s to %s\n' "$revision" "$destination"
-    rsync -rltp --chmod=D775,F664 --itemize-changes --delete -e "$ssh_command" "${sync_options[@]}" -- \
+    # Git archives give every file the commit timestamp. Compare content so
+    # unchanged files keep their deployed mtime, including cache-busted assets.
+    rsync -rlp --checksum --chmod=D775,F664 --itemize-changes --delete -e "$ssh_command" "${sync_options[@]}" -- \
         "$export_dir/$path/" "$destination"
 done
