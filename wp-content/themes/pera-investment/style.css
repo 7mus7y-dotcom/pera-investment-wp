@@ -227,6 +227,7 @@ a:focus-visible { outline: 3px solid #0056b3; outline-offset: 4px; }
 }
 
 /* Homepage concept preview. */
+.pi-home-preview .pi-hero::after { background: rgba(0, 22, 56, .64); }
 .pi-home-preview .pi-hero-content { max-width: 68rem; margin-inline: auto; text-align: center; }
 .pi-home-preview .pi-lead { max-width: 48ch; margin-inline: auto; }
 .pi-home-preview .pi-actions { justify-content: center; }
@@ -254,6 +255,26 @@ a:focus-visible { outline: 3px solid #0056b3; outline-offset: 4px; }
 .pi-preview-guidance p { max-width: 58ch; margin: 0; }
 @media (min-width: 850px) {
     .pi-preview-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+    .pi-preview-groups { gap: 1.75rem; }
+    .pi-preview-group { padding: 0; border: 0; background: transparent; }
+    .pi-preview-card { background: var(--inverse); }
+    .pi-preview-card-link {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: .65rem;
+        min-height: 0;
+        padding: .75rem;
+    }
+    .pi-preview-card-image {
+        grid-column: 1 / -1;
+        width: 100%;
+        aspect-ratio: 2 / 1;
+    }
+    .pi-preview-card-copy dl { gap: .35rem 1rem; }
+    .pi-preview-arrow { align-self: start; }
 }
 
 .pi-preview-info { padding: clamp(1rem, 3vw, 2rem); min-width: 0; }
