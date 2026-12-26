@@ -137,8 +137,16 @@ body.pi-menu-open { overflow: hidden; }
     color: var(--pi-header-ink);
     transition: background-color .35s ease, box-shadow .35s ease, color .35s ease;
 }
-.pi-header .pi-brand { padding: .35rem .65rem; border-radius: 12px; }
-.pi-header .pi-site-logo { max-height: clamp(50px, 6vw, 60px); }
+.pi-header .pi-brand { padding: 5px 8px; border-radius: 12px; }
+/* Match the Pera Property header logo's responsive width. */
+.pi-header .pi-site-logo {
+    width: 200px;
+    max-width: 100%;
+    max-height: none;
+}
+@media (max-width: 640px) {
+    .pi-header .pi-site-logo { width: 150px; }
+}
 .pi-header .pi-header-control {
     color: inherit;
     border-color: transparent;
