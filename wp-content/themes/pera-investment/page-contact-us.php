@@ -13,10 +13,14 @@ $messages = array(
     'failed' => __('We couldn’t save your enquiry. Please try again.', 'pera-investment'),
 );
 
+$hero_id = (int) get_post_thumbnail_id($contact_page_id);
 get_header();
 ?>
 <main>
     <section class="pi-archive-hero">
+        <?php if ($hero_id) : ?>
+            <?php echo wp_get_attachment_image($hero_id, 'full', false, array('class' => 'pi-hero-image', 'alt' => '', 'loading' => 'eager', 'fetchpriority' => 'high')); ?>
+        <?php endif; ?>
         <div class="pi-wrap">
             <h1><?php echo esc_html(get_the_title($contact_page_id)); ?></h1>
             <p><?php esc_html_e('Speak with our team about your citizenship or residency options.', 'pera-investment'); ?></p>
