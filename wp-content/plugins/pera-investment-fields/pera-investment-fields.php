@@ -44,8 +44,21 @@ add_action('admin_enqueue_scripts', static function ($hook) {
 
 function pera_investment_render_fields($post) {
     wp_nonce_field('pera_investment_save_fields', 'pera_investment_fields_nonce');
+    $section_starts = array(
+        'svg_flag' => __('Programme and media', 'pera-investment'),
+        'summary_heading' => __('Overview and key facts', 'pera-investment'),
+        'In_brief_heading' => __('Benefits and eligibility', 'pera-investment'),
+        'in_brief_heading' => __('Benefits and eligibility', 'pera-investment'),
+        'options_heading' => __('Investment and application', 'pera-investment'),
+        'faq_text_summary' => __('Frequently asked questions', 'pera-investment'),
+        'seo_title' => __('Search appearance and structured FAQ', 'pera-investment'),
+    );
     echo '<table class="form-table" role="presentation"><tbody>';
     foreach (pera_investment_field_schema($post->post_type) as $key => list($label, $type)) {
+        if (isset($section_starts[$key])) {
+            printf('<tr><td colspan="2"><h3>%s</h3></td></tr>', esc_html($section_starts[$key]));
+        }
+
         $name = 'pera_investment_fields[' . $key . ']';
         $id = 'pi-field-' . $key;
         $value = get_post_meta($post->ID, $key, true);
