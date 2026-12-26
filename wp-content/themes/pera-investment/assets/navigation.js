@@ -5,7 +5,15 @@
             const height = Math.round(header.getBoundingClientRect().height);
             document.documentElement.style.setProperty('--pi-header-height', height + 'px');
         };
-        const setScrollState = () => header.classList.toggle('is-scrolled', window.scrollY > 12);
+        const hero = document.querySelector('main > :is(.pi-hero, .pi-archive-hero)');
+        const setScrollState = () => {
+            header.classList.toggle('is-scrolled', window.scrollY > 12);
+            if (hero) {
+                const headerBounds = header.getBoundingClientRect();
+                const headerMiddle = headerBounds.top + headerBounds.height / 2;
+                header.classList.toggle('is-over-hero', hero.getBoundingClientRect().bottom > headerMiddle);
+            }
+        };
         let frame = null;
         const requestScrollState = () => {
             if (frame !== null) return;
@@ -20,9 +28,17 @@
         window.addEventListener('scroll', requestScrollState, {passive: true});
         window.addEventListener('pageshow', requestScrollState);
         if ('ResizeObserver' in window) {
-            new window.ResizeObserver(syncHeaderHeight).observe(header);
+            const observer = new window.ResizeObserver(() => {
+                syncHeaderHeight();
+                requestScrollState();
+            });
+            observer.observe(header);
+            if (hero) observer.observe(hero);
         } else {
-            window.addEventListener('resize', syncHeaderHeight);
+            window.addEventListener('resize', () => {
+                syncHeaderHeight();
+                requestScrollState();
+            });
         }
     }
 
