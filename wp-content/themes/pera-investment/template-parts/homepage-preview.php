@@ -13,6 +13,19 @@ $groups = array(
     ),
 );
 
+$published_programmes = array();
+foreach (array_keys($groups) as $programme_type) {
+    $published_programmes[$programme_type] = get_posts(array(
+        'post_type' => $programme_type,
+        'post_status' => 'publish',
+        'posts_per_page' => -1,
+    ));
+}
+
+$front_page_id = (int) get_option('page_on_front');
+$about_page = get_page_by_path('about-us');
+$team_image_id = $about_page ? (int) get_post_thumbnail_id($about_page) : 0;
+
 get_header();
 ?>
 <main class="pi-home-preview">
@@ -35,11 +48,10 @@ get_header();
         <div class="pi-preview-groups">
             <?php foreach ($groups as $programme_type => $group) : ?>
                 <?php
-                $programmes = get_posts(array(
-                    'post_type' => $programme_type,
-                    'post_status' => 'publish',
-                    'posts_per_page' => 3,
-                ));
+                $available = array_column($published_programmes[$programme_type], null, 'ID');
+                $featured_ids = (array) get_post_meta($front_page_id, 'pi_featured_' . $programme_type, true);
+                $featured = array_intersect_key(array_fill_keys(array_map('absint', $featured_ids), null), $available);
+                $programmes = array_slice(array_replace($featured, $available), 0, 3);
                 ?>
                 <section class="content-panel-box pi-preview-group" id="<?php echo esc_attr('preview-' . $programme_type); ?>">
                     <h2><?php echo esc_html($group['heading']); ?></h2>
@@ -59,11 +71,53 @@ get_header();
             <?php endforeach; ?>
         </div>
 
-        <section class="content-panel-box pi-preview-guidance">
-            <div>
-                <h2><?php esc_html_e('Guidance for your next step', 'pera-investment'); ?></h2>
-                <p><?php esc_html_e('Our team can help you compare investment routes, understand the requirements, and prepare for your application.', 'pera-investment'); ?></p>
+        <section class="content-panel-box pi-preview-info" aria-labelledby="pi-preview-compare">
+            <h2 id="pi-preview-compare"><?php esc_html_e('Compare programmes', 'pera-investment'); ?></h2>
+            <nav class="pi-preview-comparison-links" aria-label="<?php esc_attr_e('Programme comparison', 'pera-investment'); ?>">
+                <a href="#compare-citizenship"><?php esc_html_e('Citizenship', 'pera-investment'); ?></a>
+                <a href="#compare-residency"><?php esc_html_e('Residency', 'pera-investment'); ?></a>
+            </nav>
+            <?php foreach ($groups as $programme_type => $group) : ?>
+                <?php get_template_part('template-parts/homepage-preview-comparison', null, array(
+                    'type' => $programme_type,
+                    'heading' => $group['heading'],
+                    'programmes' => $published_programmes[$programme_type],
+                )); ?>
+            <?php endforeach; ?>
+        </section>
+
+        <section class="content-panel-box pi-preview-info" aria-labelledby="pi-preview-benefits">
+            <h2 id="pi-preview-benefits"><?php esc_html_e('Why consider a second citizenship or residency?', 'pera-investment'); ?></h2>
+            <div class="pi-preview-benefits">
+                <div>
+                    <h3><?php esc_html_e('A second citizenship', 'pera-investment'); ?></h3>
+                    <p><?php esc_html_e('A second citizenship can give you and your family more flexibility over where you travel, live and plan for the long term. The benefits and family eligibility vary by programme.', 'pera-investment'); ?></p>
+                </div>
+                <div>
+                    <h3><?php esc_html_e('A second residency', 'pera-investment'); ?></h3>
+                    <p><?php esc_html_e('A residence permit can give you a base abroad for part of the year or for a longer move. Depending on the permit, it may also let you work or study in your chosen country.', 'pera-investment'); ?></p>
+                </div>
             </div>
+        </section>
+
+        <section class="content-panel-box pi-preview-info pi-preview-why<?php echo $team_image_id ? ' pi-preview-why-with-image' : ''; ?>" aria-labelledby="pi-preview-why-pera">
+            <?php if ($team_image_id) : ?>
+                <?php echo wp_get_attachment_image($team_image_id, 'large', false, array('class' => 'pi-preview-team-image', 'loading' => 'lazy')); ?>
+            <?php endif; ?>
+            <div>
+                <h2 id="pi-preview-why-pera"><?php esc_html_e('Why Pera Investment?', 'pera-investment'); ?></h2>
+                <p><?php esc_html_e('We help you compare investment routes, coordinate with legal advisers and prepare the documents for your application.', 'pera-investment'); ?></p>
+                <a href="<?php echo esc_url(pera_investment_nav_url('/about-us/')); ?>"><?php esc_html_e('Meet Pera Investment', 'pera-investment'); ?></a>
+            </div>
+        </section>
+
+        <section class="content-panel-box pi-preview-info" aria-labelledby="pi-preview-process">
+            <h2 id="pi-preview-process"><?php esc_html_e('How we work', 'pera-investment'); ?></h2>
+            <ol class="pi-preview-process">
+                <li><strong><?php esc_html_e('Discuss your goals', 'pera-investment'); ?></strong><p><?php esc_html_e('Tell us about your plans, budget and who needs to be included.', 'pera-investment'); ?></p></li>
+                <li><strong><?php esc_html_e('Compare suitable routes', 'pera-investment'); ?></strong><p><?php esc_html_e('Review the investment requirements and practical differences between the options.', 'pera-investment'); ?></p></li>
+                <li><strong><?php esc_html_e('Prepare your application', 'pera-investment'); ?></strong><p><?php esc_html_e('Work with our team and your legal advisers to prepare the next steps.', 'pera-investment'); ?></p></li>
+            </ol>
             <a class="btn btn--solid btn--yellow" href="<?php echo esc_url(pera_investment_nav_url('/contact-us/')); ?>"><?php esc_html_e('Talk to an expert', 'pera-investment'); ?></a>
         </section>
     </div>

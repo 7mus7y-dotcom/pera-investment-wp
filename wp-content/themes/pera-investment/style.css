@@ -255,3 +255,24 @@ a:focus-visible { outline: 3px solid #0056b3; outline-offset: 4px; }
 @media (min-width: 850px) {
     .pi-preview-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+.pi-preview-info { padding: clamp(1rem, 3vw, 2rem); min-width: 0; }
+.pi-preview-info h2, .pi-preview-info h3 { color: var(--brand-blue); margin-top: 0; }
+.pi-preview-comparison-links { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-bottom: 1.25rem; }
+.pi-preview-comparison { scroll-margin-top: calc(var(--pi-header-height, 88px) + 1rem); }
+.pi-preview-comparison + .pi-preview-comparison { margin-top: 1.75rem; }
+.pi-preview-table-scroll { max-width: 100%; overflow-x: auto; }
+.pi-preview-table-scroll table { width: 100%; min-width: 32rem; border-collapse: collapse; }
+.pi-preview-table-scroll th, .pi-preview-table-scroll td { padding: .65rem .85rem; border-bottom: 1px solid var(--border-neutral); text-align: start; vertical-align: top; }
+.pi-preview-table-scroll thead th { background: var(--bg-soft); color: var(--brand-blue); }
+.pi-preview-benefits, .pi-preview-process { display: grid; gap: 1rem; }
+.pi-preview-benefits > div { padding: 1rem; background: var(--bg-soft); border-radius: 12px; }
+.pi-preview-info p:last-child { margin-bottom: 0; }
+.pi-preview-why { display: grid; gap: 1.5rem; align-items: center; }
+.pi-preview-team-image { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; }
+.pi-preview-process { padding-inline-start: 1.5rem; margin-bottom: 1.5rem; }
+.pi-preview-process p { margin: .35rem 0 0; }
+@media (min-width: 760px) {
+    .pi-preview-benefits, .pi-preview-why-with-image { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pi-preview-process { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem; }
+}

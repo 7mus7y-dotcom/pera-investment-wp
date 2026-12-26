@@ -73,3 +73,5 @@ function pera_investment_company_links() {
         array('/contact-us/', pera_investment_nav_label(__('Contact us', 'pera-investment'), 'contact')),
     );
 }
+
+require_once __DIR__ . '/inc/home-featured-programmes.php';
