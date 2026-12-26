@@ -5,7 +5,10 @@ get_header();
 if ($programme instanceof WP_Post && in_array($programme->post_type, array('citizenship', 'residency'), true)) :
     $post_id = $programme->ID;
     $field = static function ($name) use ($post_id) {
-        return get_post_meta($post_id, $name, true);
+        $source = get_post_meta($post_id, $name, true);
+        return is_string($source) && function_exists('pera_ml_field')
+            ? pera_ml_field($post_id, $name, $source)
+            : $source;
     };
     $title = get_the_title($post_id);
     $enquiry_url = add_query_arg('programme', $post_id, pera_investment_nav_url('/contact-us/')) . '#enquiry-form';
