@@ -3,7 +3,7 @@
 // Existing post-meta names are case-sensitive. Preserve them during migration.
 return array(
     'citizenship' => array(
-        'svg_flag' => array('SVG Flag', 'image'),
+        'svg_flag' => array('Country flag', 'image'),
         'hero_image' => array('Hero image', 'image'),
         'summary_heading' => array('Summary heading', 'text'),
         'summary_text' => array('Summary text', 'textarea'),
@@ -19,17 +19,17 @@ return array(
         'Options_text' => array('Options text', 'textarea'),
         'onboarding_text_summary' => array('Onboarding text summary', 'textarea'),
         'onboarding_process' => array('Onboarding process', 'textarea'),
-        'faq_text_summary' => array('FAQ Text summary', 'textarea'),
-        'faq_text' => array('FAQ Text', 'textarea'),
+        'faq_text_summary' => array('FAQ introduction', 'textarea'),
+        'faq_text' => array('Existing FAQ content', 'textarea'),
     ),
     'residency' => array(
-        'svg_flag' => array('SVG Flag', 'image'),
+        'svg_flag' => array('Country flag', 'image'),
         'hero_image' => array('Hero image', 'image'),
         'visa_type' => array('Visa type', 'text'),
         'summary_heading' => array('Summary heading', 'text'),
         'summary_text' => array('Summary text', 'textarea'),
-        'Section_card_one_text_1' => array('Section card one text (1)', 'text'),
-        'Section_card_one_text_2' => array('Section card one text (2)', 'text'),
+        'Section_card_one_text_1' => array('Additional key fact value', 'text'),
+        'Section_card_one_text_2' => array('Additional key fact label', 'text'),
         'minimum_requirement' => array('Minimum requirement', 'text'),
         'processing_time' => array('Processing time', 'text'),
         'in_brief_heading' => array('In brief heading', 'text'),
@@ -42,7 +42,7 @@ return array(
         'onboarding_heading' => array('Onboarding heading', 'text'),
         'onboarding_text_summary' => array('Onboarding text summary', 'textarea'),
         'onboarding_process' => array('Onboarding process', 'textarea'),
-        'faq_text_summary' => array('FAQ Text summary', 'textarea'),
-        'faq_text' => array('FAQ Text', 'textarea'),
+        'faq_text_summary' => array('FAQ introduction', 'textarea'),
+        'faq_text' => array('Existing FAQ content', 'textarea'),
     ),
 );

@@ -33,6 +33,16 @@ if ($programme instanceof WP_Post && in_array($programme->post_type, array('citi
         array('process', ($is_residency ? $field('onboarding_heading') : '') ?: __('How to apply', 'pera-investment'), $field('onboarding_text_summary'), $field('onboarding_process')),
         array('faq', __('Frequently asked questions', 'pera-investment'), $field('faq_text_summary'), $field('faq_text')),
     );
+    $populated_facts = array_filter($facts, static function ($fact) {
+        return trim((string) $fact[1]) !== '';
+    });
+    $summary_heading = $field('summary_heading');
+    $summary_text = $field('summary_text');
+    $has_overview = $summary_heading || $summary_text || $populated_facts;
+    $sections = array_filter($sections, static function ($section) use ($faq_rows) {
+        list($id, , $summary, $body) = $section;
+        return ($id === 'faq' && $faq_rows) || trim((string) $summary) !== '' || trim((string) $body) !== '';
+    });
     ?>
     <main>
         <section class="pi-hero">
@@ -55,61 +65,63 @@ if ($programme instanceof WP_Post && in_array($programme->post_type, array('citi
                 <?php endif; ?>
                 <div class="pi-actions">
                     <a class="btn btn--solid btn--yellow" href="<?php echo esc_url(add_query_arg('programme', $post_id, pera_investment_nav_url('/contact-us/')) . '#enquiry-form'); ?>"><?php esc_html_e('Talk to an expert', 'pera-investment'); ?></a>
-                    <?php if ($sections[2][2] || $sections[2][3]) : ?>
+                    <?php if (isset($sections[2])) : ?>
                         <a class="btn btn--ghost btn--white" href="#options"><?php esc_html_e('See investment options', 'pera-investment'); ?></a>
                     <?php endif; ?>
                 </div>
             </div>
         </section>
 
-        <div class="pi-wrap pi-content pi-programme-content">
-            <?php
-            $populated_facts = array_filter($facts, static function ($fact) {
-                return trim((string) $fact[1]) !== '';
-            });
-            $summary_heading = $field('summary_heading');
-            $summary_text = $field('summary_text');
-            ?>
-            <?php if ($summary_heading || $summary_text || $populated_facts) : ?>
-                <section class="content-panel-box pi-overview" aria-labelledby="programme-summary">
-                    <h2 id="programme-summary"><?php echo esc_html($summary_heading ?: __('Programme summary', 'pera-investment')); ?></h2>
-                    <?php if ($populated_facts) : ?>
-                        <dl class="pi-facts">
-                            <?php foreach ($populated_facts as list($label, $value)) : ?>
-                                <div class="pi-fact feature-card">
-                                    <dt><?php echo esc_html($label ?: __('Programme benefit', 'pera-investment')); ?></dt>
-                                    <dd><?php echo esc_html($value); ?></dd>
-                                </div>
-                            <?php endforeach; ?>
-                        </dl>
-                    <?php endif; ?>
-                    <?php echo pera_investment_programme_markup($summary_text); ?>
-                </section>
+        <div class="pi-wrap pi-content pi-programme-content<?php echo $sections ? ' pi-programme-layout' : ''; ?>">
+            <?php if ($sections) : ?>
+                <nav class="content-panel-box pi-programme-nav" aria-label="<?php esc_attr_e('On this page', 'pera-investment'); ?>">
+                    <ul>
+                        <?php if ($has_overview) : ?>
+                            <li><a href="#programme-summary"><?php esc_html_e('Overview', 'pera-investment'); ?></a></li>
+                        <?php endif; ?>
+                        <?php foreach ($sections as list($section_id, $heading)) : ?>
+                            <li><a href="#<?php echo esc_attr($section_id); ?>"><?php echo esc_html($heading); ?></a></li>
+                        <?php endforeach; ?>
+                    </ul>
+                </nav>
             <?php endif; ?>
-            <?php foreach ($sections as list($section_id, $heading, $summary, $body)) : ?>
-                <?php
-                $show_structured_faq = $section_id === 'faq' && $faq_rows;
-                if (!$show_structured_faq && trim((string) $summary) === '' && trim((string) $body) === '') {
-                    continue;
-                }
-                ?>
-                <section id="<?php echo esc_attr($section_id); ?>" class="content-panel-box pi-card">
-                    <header class="feature-card-header"><h2><?php echo esc_html($heading); ?></h2></header>
-                    <?php echo pera_investment_programme_markup($summary); ?>
-                    <?php if ($show_structured_faq) : ?>
-                        <dl class="pi-programme-faq">
-                            <?php foreach ($faq_rows as list($question, $answer)) : ?>
-                                <div>
-                                    <dt><?php echo esc_html($question); ?></dt>
-                                    <dd><?php echo esc_html($answer); ?></dd>
-                                </div>
-                            <?php endforeach; ?>
-                        </dl>
-                    <?php else : ?>
-                        <?php echo pera_investment_programme_markup($body); ?>
-                    <?php endif; ?>
-                </section>
-            <?php endforeach; ?>
+            <div class="pi-programme-sections">
+                <?php if ($has_overview) : ?>
+                    <section class="content-panel-box pi-overview" aria-labelledby="programme-summary">
+                        <h2 id="programme-summary"><?php echo esc_html($summary_heading ?: __('Programme summary', 'pera-investment')); ?></h2>
+                        <?php if ($populated_facts) : ?>
+                            <dl class="pi-facts">
+                                <?php foreach ($populated_facts as list($label, $value)) : ?>
+                                    <div class="pi-fact feature-card">
+                                        <dt><?php echo esc_html($label ?: __('Programme benefit', 'pera-investment')); ?></dt>
+                                        <dd><?php echo esc_html($value); ?></dd>
+                                    </div>
+                                <?php endforeach; ?>
+                            </dl>
+                        <?php endif; ?>
+                        <?php echo pera_investment_programme_markup($summary_text); ?>
+                    </section>
+                <?php endif; ?>
+                <?php foreach ($sections as list($section_id, $heading, $summary, $body)) : ?>
+                    <?php $show_structured_faq = $section_id === 'faq' && $faq_rows; ?>
+                    <section id="<?php echo esc_attr($section_id); ?>" class="content-panel-box pi-card">
+                        <header class="feature-card-header"><h2><?php echo esc_html($heading); ?></h2></header>
+                        <?php echo pera_investment_programme_markup($summary); ?>
+                        <?php if ($show_structured_faq) : ?>
+                            <dl class="pi-programme-faq">
+                                <?php foreach ($faq_rows as list($question, $answer)) : ?>
+                                    <div>
+                                        <dt><?php echo esc_html($question); ?></dt>
+                                        <dd><?php echo esc_html($answer); ?></dd>
+                                    </div>
+                                <?php endforeach; ?>
+                            </dl>
+                        <?php else : ?>
+                            <?php echo pera_investment_programme_markup($body); ?>
+                        <?php endif; ?>
+                    </section>
+                <?php endforeach; ?>
+            </div>
         </div>
     </main>
 <?php endif;
