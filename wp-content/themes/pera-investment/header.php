@@ -1,7 +1,6 @@
 <?php
-$site_name = get_bloginfo('name');
-$logo_id = (int) get_theme_mod('custom_logo');
-$logo = $logo_id ? wp_get_attachment_image($logo_id, 'full', false, array('class' => 'pi-site-logo', 'alt' => $site_name)) : '';
+$logo = pera_investment_site_logo();
+$menu_logo = pera_investment_site_logo('white');
 $language_menu = function_exists('pera_ml_language_switcher') ? pera_ml_language_switcher(array('echo' => false)) : '';
 $icon_url = get_stylesheet_directory_uri() . '/assets/icons.svg';
 $menu_label = pera_investment_nav_label(__('Main menu', 'pera-investment'), 'main_menu');
@@ -19,7 +18,7 @@ $language_label = pera_investment_nav_label(__('Language', 'pera-investment'), '
 <header id="site-header" class="pi-header">
     <div class="pi-wrap pi-header-inner">
         <a class="pi-brand" href="<?php echo esc_url(pera_investment_nav_url('/')); ?>">
-            <?php if ($logo) { echo $logo; } else { echo esc_html($site_name); } ?>
+            <?php echo $logo; ?>
         </a>
         <div class="pi-header-actions">
             <?php if ($language_menu) : ?>
@@ -44,7 +43,7 @@ $language_label = pera_investment_nav_label(__('Language', 'pera-investment'), '
     <div class="pi-offcanvas-inner">
         <div class="pi-offcanvas-top">
             <a class="pi-brand" href="<?php echo esc_url(pera_investment_nav_url('/')); ?>">
-                <?php if ($logo) { echo $logo; } else { echo esc_html($site_name); } ?>
+                <?php echo $menu_logo; ?>
             </a>
             <form method="dialog">
                 <button class="pi-header-control" type="submit" autofocus
