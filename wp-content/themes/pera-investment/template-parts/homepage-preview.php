@@ -1,5 +1,8 @@
 <?php
 $hero_id = (int) get_post_thumbnail_id(get_queried_object_id());
+$uploads = wp_get_upload_dir();
+$desktop_hero_url = $uploads['baseurl'] . '/2024/12/Greece-hero-1-1024x379.jpg';
+$mobile_hero_url = $uploads['baseurl'] . '/2025/01/citizenship-hero-template-430-x-652-px-675x1024.jpg';
 $groups = array(
     'citizenship' => array(
         'heading' => __('Citizenship by investment', 'pera-investment'),
@@ -32,6 +35,11 @@ get_header();
     <section class="pi-hero">
         <?php if ($hero_id) : ?>
             <?php echo wp_get_attachment_image($hero_id, 'full', false, array('class' => 'pi-hero-image', 'alt' => '', 'fetchpriority' => 'high', 'loading' => 'eager')); ?>
+        <?php else : ?>
+            <picture>
+                <source media="(max-width: 640px)" srcset="<?php echo esc_url($mobile_hero_url); ?>">
+                <img class="pi-hero-image" src="<?php echo esc_url($desktop_hero_url); ?>" alt="" fetchpriority="high" loading="eager">
+            </picture>
         <?php endif; ?>
         <div class="pi-wrap pi-hero-content">
             <h1><?php esc_html_e('Citizenship and residency by investment', 'pera-investment'); ?></h1>
