@@ -146,20 +146,16 @@ body.pi-menu-open { overflow: hidden; }
     backdrop-filter: blur(12px) saturate(120%);
 }
 
-:is(.single-citizenship, .single-residency) .pi-header:not(.is-scrolled) {
+body:has(main > :is(.pi-hero, .pi-archive-hero)) .pi-header:not(.is-scrolled) {
     --pi-header-ink: #fff;
     background: transparent;
 }
-:is(.single-citizenship, .single-residency) .pi-hero {
-    margin-block-start: calc(-1 * var(--pi-header-height, 88px));
-    padding-block-start: var(--pi-header-height, 88px);
-}
-:is(.single-citizenship, .single-residency) .pi-header:not(.is-scrolled) .pi-site-logo,
+body:has(main > :is(.pi-hero, .pi-archive-hero)) .pi-header:not(.is-scrolled) .pi-site-logo,
 .pi-offcanvas .pi-site-logo,
 .pi-site-footer .pi-site-logo {
     filter: brightness(0) invert(1);
 }
-:is(.single-citizenship, .single-residency) .pi-header:not(.is-scrolled) :is(.pi-brand, .pi-header-control):focus-visible {
+body:has(main > :is(.pi-hero, .pi-archive-hero)) .pi-header:not(.is-scrolled) :is(.pi-brand, .pi-header-control):focus-visible {
     outline-color: white;
 }
 .pi-card { scroll-margin-block-start: calc(var(--pi-header-height, 88px) + 1rem); }
