@@ -1,7 +1,7 @@
 <footer class="pi-site-footer">
     <div class="pi-wrap pi-footer-inner">
         <div>
-            <a class="pi-brand" href="<?php echo esc_url(pera_investment_nav_url('/')); ?>"><?php bloginfo('name'); ?></a>
+            <a class="pi-brand" href="<?php echo esc_url(pera_investment_nav_url('/')); ?>"><?php echo pera_investment_site_logo('white'); ?></a>
         </div>
         <nav aria-labelledby="footer-programmes">
             <h2 id="footer-programmes"><?php echo esc_html(pera_investment_nav_label(__('Programmes', 'pera-investment'), 'programmes')); ?></h2>
