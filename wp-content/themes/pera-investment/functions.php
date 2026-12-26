@@ -75,3 +75,27 @@ function pera_investment_company_links() {
 }
 
 require_once __DIR__ . '/inc/home-featured-programmes.php';
+
+/**
+ * Site logo with a bundled Pera Investment wordmark as the default.
+ */
+function pera_investment_site_logo($variant = 'navy') {
+    $site_name = get_bloginfo('name');
+    $logo_id = (int) get_theme_mod('custom_logo');
+    if ($logo_id) {
+        $logo = wp_get_attachment_image($logo_id, 'full', false, array(
+            'class' => 'pi-site-logo',
+            'alt' => $site_name,
+        ));
+        if ($logo) {
+            return $logo;
+        }
+    }
+
+    $asset = $variant === 'white' ? 'pera-investment-white.svg' : 'pera-investment-navy.svg';
+    return sprintf(
+        '<img class="pi-site-logo" src="%s" alt="%s" width="1080" height="643">',
+        esc_url(get_theme_file_uri('/logos-icons/' . $asset)),
+        esc_attr($site_name)
+    );
+}
