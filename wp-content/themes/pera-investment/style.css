@@ -213,3 +213,15 @@ a:focus-visible { outline: 3px solid #0056b3; outline-offset: 4px; }
 .pi-home-section-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .65rem 1.25rem; }
 .pi-home-programmes > .pi-home-section-header { margin-bottom: 1rem; }
 .pi-home-section-header h2 { margin: 0; color: var(--brand-blue); line-height: 1.25; }
+
+.pi-programme-sections { display: grid; gap: 1.25rem; min-width: 0; }
+.pi-programme-nav { padding: .9rem 1.15rem; align-self: start; }
+.pi-programme-nav ul { display: flex; flex-wrap: wrap; gap: .35rem .9rem; margin: 0; padding: 0; list-style: none; }
+.pi-programme-nav a { display: block; padding-block: .25rem; font-weight: 700; overflow-wrap: anywhere; }
+.pi-programme-content :is(.pi-card, #programme-summary) { scroll-margin-block-start: calc(var(--pi-header-height, 88px) + 1rem); }
+
+@media (min-width: 960px) {
+    .pi-programme-layout { max-width: var(--container); grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); align-items: start; }
+    .pi-programme-nav { position: sticky; inset-block-start: calc(var(--pi-header-height, 88px) + 1rem); }
+    .pi-programme-nav ul { display: grid; gap: .25rem; }
+}
