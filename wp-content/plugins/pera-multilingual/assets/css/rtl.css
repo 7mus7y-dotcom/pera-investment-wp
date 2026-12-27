@@ -1,0 +1,211 @@
+/*
+ * The theme's grids, flex rows and positioned elements were authored with LTR
+ * geometry. Keep that geometry independent from the document's semantic
+ * direction, then opt actual translated text back into RTL below.
+ */
+html[dir="rtl"],
+body.pera-ml-rtl {
+	overflow-x: hidden;
+	overflow-x: clip;
+}
+
+body.pera-ml-rtl {
+	direction: ltr;
+	text-align: left;
+}
+
+/* Shared textual UI: header/navigation, controls, forms, and footer copy. */
+body.pera-ml-rtl :where(
+	#site-header a,
+	#site-header button,
+	.offcanvas-nav a,
+	.offcanvas-nav button,
+	.offcanvas-director-title,
+	.offcanvas-director-text,
+	.offcanvas-director-name,
+	.offcanvas-contact h3,
+	.offcanvas-contact-text p,
+	.site-footer h3,
+	.site-footer p,
+	.site-footer .footer-links a,
+	.footer-disclaimer p,
+	.footer-disclaimer a,
+	form label,
+	form textarea,
+	form select,
+	form input:not([type="email"]):not([type="tel"]):not([type="url"]),
+	.btn
+) {
+	direction: rtl;
+	text-align: right;
+}
+
+/*
+ * Property text only. Deliberately do not set direction on .site-main,
+ * sections, containers, grids, flex rows, cards, or other layout wrappers.
+ */
+body.pera-ml-rtl .pera-single-property :where(
+	.property-hero__title,
+	.property-hero__excerpt,
+	.property-hero__pills .pill,
+	.property-hero__facts .pill,
+	.property-overview__main h2,
+	.property-overview__main p,
+	.property-overview__main li,
+	.property-overview__aside h3,
+	.property-overview__aside p,
+	.fact-label,
+	.property-location__main h2,
+	.property-location__about p,
+	.property-location__about li,
+	.property-facilities h3,
+	.property-facilities__pills .pill,
+	.property-map-card__title,
+	.property-map-card__address,
+	.property-map-card__distances-title,
+	.property-map-card__distances-content,
+	.property-pricing-advisors__pricing h2,
+	.property-pricing-advisors__pricing p,
+	.property-pricing-advisors__pricing th,
+	.property-pricing-advisors__pricing td,
+	.property-pricing-advisors__advisors h3,
+	.advisor-row__name,
+	.advisor-row__position,
+	.property-editorial-card h2,
+	.property-editorial-card h3,
+	.property-editorial-card p,
+	.property-editorial-card li,
+	.property-floor-plans h2,
+	.property-floor-plans__intro,
+	.section-header h2,
+	.section-header p,
+	.section-title,
+	.property-further-reading__head,
+	.property-further-reading__intro,
+	.property-further-reading__title,
+	.property-further-reading__card-title,
+	.property-further-reading__excerpt,
+	.faq-item,
+	.content-panel-box h2,
+	.content-panel-box h3,
+	.content-panel-box p,
+	.content-panel-box label
+) {
+	direction: rtl;
+	text-align: right;
+}
+
+/*
+ * Normal blog-post text. The hero, article/sidebar grid, sliders, card shells,
+ * media, tag row, and adjacent-navigation grid deliberately retain LTR
+ * geometry; only their human-readable content is opted back into RTL.
+ */
+body.pera-ml-rtl.single-post :where(
+	.hero--post .post-breadcrumbs__item,
+	.hero--post .article-meta-cat,
+	.hero--post h1,
+	.hero--post .lead,
+	.hero--post .article-meta-item,
+	.hero--post .article-meta-separator,
+	.article-body,
+	.faq-section > h2,
+	.faq-item > summary,
+	.faq-answer,
+	.post-tags__title,
+	.post-tags__item a,
+	.post-adjacent-nav__label,
+	.post-adjacent-nav__title,
+	.article-sidebar .sidebar-block > h3,
+	.article-sidebar .sidebar-text,
+	.article-sidebar .sidebar-cta .btn,
+	.article-sidebar .post-card-title,
+	.article-sidebar .post-card-excerpt,
+	.article-sidebar .post-card-subtitle,
+	.article-sidebar .post-card-thumb-overlay .pill,
+	.article-sidebar .post-card-meta-secondary .article-meta-item,
+	.article-sidebar .post-card-meta-secondary .article-meta-separator
+) {
+	direction: rtl;
+	text-align: right;
+}
+
+/*
+ * Article media and Gutenberg layout primitives are physical layout, not text.
+ * Their captions/table cells/buttons are opted back into RTL independently.
+ */
+body.pera-ml-rtl.single-post .article-body :where(
+	figure,
+	.wp-block-image,
+	.wp-block-gallery,
+	.wp-block-media-text,
+	.wp-block-columns,
+	.wp-block-group,
+	.wp-block-cover,
+	.wp-block-embed,
+	.wp-block-embed__wrapper,
+	.wp-block-table,
+	.wp-block-buttons,
+	.video-embed
+) {
+	direction: ltr;
+	text-align: left;
+}
+
+body.pera-ml-rtl.single-post .article-body :where(
+	figcaption,
+	.wp-element-caption,
+	.wp-block-table th,
+	.wp-block-table td,
+	.wp-block-button__link
+) {
+	direction: rtl;
+	text-align: right;
+}
+
+/* Machine-readable and explicitly technical values retain LTR ordering. */
+body.pera-ml-rtl :where(
+	input[type="email"],
+	input[type="tel"],
+	input[type="url"],
+	.property-reference,
+	.property-price__current,
+	.property-price__range,
+	.property-hero__price-link,
+	.advisor-row__wa,
+	a[href^="tel:"],
+	a[href^="mailto:"]
+) {
+	direction: ltr;
+	text-align: left;
+	unicode-bidi: isolate;
+}
+
+/* Blog dates, code, and explicitly marked technical values keep their order. */
+body.pera-ml-rtl.single-post :where(
+	time,
+	code,
+	pre,
+	kbd,
+	samp,
+	.wp-block-code,
+	[data-technical-value]
+) {
+	direction: ltr;
+	text-align: left;
+	unicode-bidi: isolate;
+}
+
+body.pera-ml-rtl .pera-ml-switcher ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: .75rem;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+/* Logical tab components opt back into RTL after the shared LTR layout reset. */
+body.pera-ml-rtl [data-component-tabs] {
+	direction: rtl;
+	text-align: start;
+}
