@@ -8,6 +8,11 @@ final class Pera_ML_Translation_Status {
 
 	public function __construct( $storage ) { $this->storage = $storage; }
 
+	/** Shared allowlist for content generation and health inventory. */
+	public static function supported_post_types() { return array( 'post', 'page', 'property', 'team', 'citizenship', 'residency' ); }
+	/** Pages retain the existing form-based editor workflow. */
+	public static function queued_post_types() { return array_values( array_diff( self::supported_post_types(), array( 'page' ) ) ); }
+
 	/**
 	 * Warm status results for several objects and languages with one translation query.
 	 * WordPress' post/meta caches are used for canonical source values.
@@ -52,8 +57,10 @@ final class Pera_ML_Translation_Status {
 			'post' => array( 'post_content' => false, 'post_title' => false, 'post_excerpt' => true, 'meta:seo_title' => true, 'meta:seo_meta_description' => true, 'meta:seo_faq_v2' => true ),
 			'property' => array( 'post_title' => true, 'post_content' => true, 'post_excerpt' => true ),
 			'team' => array(),
+			'citizenship' => array( 'post_title' => true, 'post_content' => true, 'post_excerpt' => true ),
+			'residency' => array( 'post_title' => true, 'post_content' => true, 'post_excerpt' => true ),
 		);
-		foreach ( array( 'page', 'post', 'property', 'team' ) as $type ) {
+		foreach ( self::supported_post_types() as $type ) {
 			foreach ( ( new Pera_ML_Fields( null, null, null ) )->approved( $type ) as $field ) $definitions[ $type ][ 'meta:' . $field ] = true;
 		}
 		if ( 'page' === $post_type && ( Pera_ML_Fields::is_archive_settings_object( $object_id ) || (int) $object_id === ( function_exists( 'get_option' ) ? (int) get_option( 'page_for_posts' ) : 0 ) ) ) {
@@ -64,7 +71,9 @@ final class Pera_ML_Translation_Status {
 		$sources = array();
 		foreach ( $fields as $field => $optional ) {
 			$source = $this->source_for_field( $object_id, $post_type, $field, $post );
-			if ( ! $optional || ( is_string( $source ) && '' !== trim( $source ) ) ) $sources[ $field ] = (string) $source;
+			// Read the exact registered WP meta key (programme keys may be mixed-case),
+			// then expose the same normalized, namespaced identifier used by storage.
+			if ( ! $optional || ( is_string( $source ) && '' !== trim( $source ) ) ) $sources[ Pera_ML_Storage::normalize_field_key( $field ) ] = (string) $source;
 		}
 		if ( 'page' === $post_type ) $sources = array_merge( $sources, Pera_ML_Fields::homepage_faq_sources( $object_id ) );
 		return $sources;

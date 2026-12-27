@@ -65,6 +65,6 @@ final class Pera_ML_Menu {
 
 	private function is_supported_location( $args ) {
 		$location = is_object( $args ) && isset( $args->theme_location ) ? $args->theme_location : '';
-		return in_array( $location, array( 'main_menu_v1', 'footer_menu', 'guidance' ), true );
+		return in_array( $location, array( 'primary', 'footer-programmes', 'footer-company' ), true );
 	}
 }

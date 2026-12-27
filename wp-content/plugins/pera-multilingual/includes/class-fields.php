@@ -102,7 +102,7 @@ final class Pera_ML_Fields {
 			'Section_card_one_text_1', 'Section_card_one_text_2', 'summary_heading', 'summary_text',
 			'options_heading', 'Options_text_summary', 'Options_text', 'onboarding_heading',
 			'onboarding_text_summary', 'onboarding_process', 'faq_text_summary', 'faq_text',
-			'seo_title', 'seo_meta_description',
+			'seo_title', 'seo_meta_description', 'seo_faq_v2',
 		);
 		return apply_filters( 'pera_ml_translatable_meta_fields_by_post_type', array( 'post' => apply_filters( 'pera_ml_translatable_meta_fields', $legacy ), 'page' => $page, 'property' => $property, 'team' => self::team_fields(),
 			'citizenship' => array_merge( $programme, array( 'In_brief_heading', 'In_brief_text', 'Who_can_get_it_heading', 'Who_can_get_it_text' ) ),

@@ -2,6 +2,14 @@
 
 defined('ABSPATH') || exit;
 
+/** Retrieve the same language-specific programme metadata used by the page. */
+function pera_investment_programme_seo_field($post_id, $field) {
+    $source = get_post_meta($post_id, $field, true);
+    return is_string($source) && function_exists('pera_ml_field')
+        ? pera_ml_field($post_id, $field, $source)
+        : $source;
+}
+
 add_filter('pre_get_document_title', static function ($title) {
     if ($title !== '' || !is_singular(array('citizenship', 'residency'))) {
         return $title;
@@ -17,7 +25,7 @@ add_action('wp_head', static function () {
     }
 
     $post_id = get_queried_object_id();
-    $description = sanitize_text_field(get_post_meta($post_id, 'seo_meta_description', true));
+    $description = sanitize_text_field(pera_investment_programme_seo_field($post_id, 'seo_meta_description'));
     if ($description === '' && has_excerpt($post_id)) {
         $description = sanitize_text_field(get_the_excerpt($post_id));
     }
@@ -47,7 +55,7 @@ add_action('wp_head', static function () {
         return;
     }
 
-    $rows = pera_investment_parse_programme_faq(get_post_meta(get_queried_object_id(), 'seo_faq_v2', true));
+    $rows = pera_investment_parse_programme_faq(pera_investment_programme_seo_field(get_queried_object_id(), 'seo_faq_v2'));
     if (!$rows) {
         return;
     }
